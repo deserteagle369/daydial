@@ -181,6 +181,23 @@ page {
 
 组件本身免费；完整「预约 + 支付 + 管理后台」属于定制开发范围。
 
+## 给 AI 用（Agent Skill）
+
+仓库里带一份 [Agent Skills](https://agentskills.io) 开放标准格式的 skill 包，Claude Code / Cursor / Trae 等 AI 工具可以直接安装使用：
+
+| 文件 | 作用 |
+|---|---|
+| `skill/SKILL.md` | 何时用、两种安装方式、最小可运行集成、四条不能违反的约定 |
+| `skill/references/api.md` | 属性 / 事件 / CSS 变量全表 + 状态重置规则 |
+| `skill/references/pitfalls.md` | 7 个真实踩过的坑（含 vendored 副本防漂移方案） |
+| `skill/assets/demo.wxml` | 四种用法的可复制片段 |
+
+装法就是对你的 AI 说一句：
+
+> 安装 https://github.com/deserteagle369/daydial/tree/main/skill
+
+装好之后说「给小程序加个预约选时」，它会自动用这个组件，并按 pitfalls 里的清单避开坑（`show` 不自动关、npm 构建路径、拷源码漂移这些）。
+
 ## 合作与定制
 
 如果你需要：

@@ -1,0 +1,64 @@
+{
+  "name": "wechat-miniprogram-datetime-sheet",
+  "displayName": "daydial（选时盘）· 微信小程序日期+时间选择器",
+  "version": "1.0.3",
+  "description": "微信小程序底部弹出日期时间选择器：同一弹窗内月历选日期 + 24 小时表盘选时间，一次确认返回 YYYY-MM-DD HH:mm。适合约赛/订场/活动报名/到店预约。",
+  "license": "MIT",
+  "author": "deserteagle369",
+  "homepage": "https://github.com/deserteagle369/daydial",
+  "repository": "https://github.com/deserteagle369/daydial",
+  "npm": "https://www.npmjs.com/package/daydial",
+  "keywords": [
+    "微信小程序",
+    "小程序",
+    "日期时间选择器",
+    "日期选择",
+    "时间选择",
+    "预约选时",
+    "约赛",
+    "订场",
+    "表盘",
+    "日历",
+    "wechat",
+    "miniprogram",
+    "weapp",
+    "datetime-picker",
+    "time-picker",
+    "calendar",
+    "clock",
+    "booking",
+    "daydial"
+  ],
+  "component": {
+    "package": "daydial",
+    "path": "miniprogram/components/datetime-sheet",
+    "tag": "datetime-sheet",
+    "files": 4,
+    "sizeBytes": 18932,
+    "dependencies": 0
+  },
+  "install": {
+    "npm": "npm install daydial",
+    "git": "https://github.com/deserteagle369/daydial",
+    "oneLine": "安装 https://github.com/deserteagle369/daydial/tree/main/skill"
+  },
+  "resources": {
+    "api": "references/api.md",
+    "pitfalls": "references/pitfalls.md",
+    "demo": "assets/demo.wxml"
+  },
+  "capabilities": [
+    "单弹窗同时选日期与时间，一次确认",
+    "三种模式：datetime / date / time",
+    "最小/最大日期范围限制（灰显 + 钳制）",
+    "可配置分钟刻度（1/5/10/15/30）",
+    "可配置周起始日与星期文案（多语言）",
+    "主题色：属性或 CSS 变量",
+    "零依赖、无云函数、可整体拷走"
+  ],
+  "notIncluded": [
+    "不含业务逻辑（预约冲突检测、库存、支付）",
+    "不含国际化文案包（星期可用 weekdays 传入，按钮默认符号已跨语言）",
+    "不是 npm 服务端包，只在微信小程序运行时可用"
+  ]
+}

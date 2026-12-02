@@ -1,0 +1,83 @@
+<!-- daydial（选时盘）· 三种模式的完整可复制片段
+     前提：页面 json 已注册
+       { "usingComponents": { "datetime-sheet": "daydial/index" } }
+            （拷源码方式则写 "/components/datetime-sheet/index"）
+-->
+
+<!-- ① 日期 + 时间（最常用：约赛 / 订场 / 报名） -->
+<view class="row" bindtap="openPicker">
+  <text class="label">时间</text>
+  <text class="value">{{datetimeText || '请选择'}}</text>
+</view>
+
+<datetime-sheet
+  show="{{dtShow}}"
+  mode="datetime"
+  date-value="{{date}}"
+  time-value="{{time}}"
+  min-date="{{minDate}}"
+  max-date="{{maxDate}}"
+  step-minutes="{{5}}"
+  week-start="{{1}}"
+  weekdays="{{weekdays}}"
+  theme-color="{{themeColor}}"
+  bind:confirm="onDtConfirm"
+  bind:close="onDtClose"
+/>
+
+
+<!-- ② 仅日期（如「导出起始日期」） -->
+<datetime-sheet
+  show="{{dateOnlyShow}}"
+  mode="date"
+  date-value="{{date}}"
+  min-date="{{minDate}}"
+  bind:confirm="onDateConfirm"
+  bind:close="onDateClose"
+/>
+
+
+<!-- ③ 仅时间（如「每天几点提醒」） -->
+<datetime-sheet
+  show="{{timeOnlyShow}}"
+  mode="time"
+  time-value="{{time}}"
+  step-minutes="{{15}}"
+  bind:confirm="onTimeConfirm"
+  bind:close="onTimeClose"
+/>
+
+
+<!-- ④ 要文字按钮而不想用 ✕ / ✓（多语言时传各自译文，不要硬编码中文） -->
+<datetime-sheet
+  show="{{dtShow}}"
+  mode="datetime"
+  cancel-text="{{t.cancel}}"
+  confirm-text="{{t.confirm}}"
+  bind:confirm="onDtConfirm"
+  bind:close="onDtClose"
+/>
+
+
+<!-- 对应 js（最小） -->
+<!--
+Page({
+  data: {
+    dtShow: false,
+    date: '', time: '19:00', datetimeText: '',
+    minDate: '2026-11-14', maxDate: '',
+    weekdays: ['日', '一', '二', '三', '四', '五', '六'],
+    themeColor: '#6B37E5'
+  },
+  openPicker() { this.setData({ dtShow: true }); },
+  onDtConfirm(e) {
+    this.setData({
+      date: e.detail.date,
+      time: e.detail.time,
+      datetimeText: e.detail.datetime,
+      dtShow: false            // 组件不自动关
+    });
+  },
+  onDtClose() { this.setData({ dtShow: false }); }
+});
+-->
