@@ -183,7 +183,7 @@ page {
 
 ## 给 AI 用（Agent Skill）
 
-仓库里带一份 [Agent Skills](https://agentskills.io) 开放标准格式的 skill 包，Claude Code / Cursor / Trae 等 AI 工具可以直接安装使用：
+仓库里带一份 [Agent Skills](https://agentskills.io) 开放标准格式的 skill 包，支持该标准的 AI 工具可直接安装（Claude Code 已全面支持，Cursor 目前需 Nightly，Trae 等陆续跟进）：
 
 | 文件 | 作用 |
 |---|---|
