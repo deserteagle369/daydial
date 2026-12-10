@@ -36,13 +36,27 @@ onDtClose() {
 
 拷源码是这类小组件的合理选择（4 个文件、零依赖、逻辑极少变），但代价是**不会自动同步**，而且副本常常被误改后没人发现。
 
-推荐治理三件套：
+**先判断需不需要工具**：
 
-1. 组件目录里放一份 `README.md`，记录：上游仓库、固化提交 sha、版本号、本地是否改过
-2. 用 `sha256`（按 LF 归一化）固化 4 个文件的哈希，写进 `scripts/vendored.json`
-3. 一个 30 行的检查脚本，挂到 `pre-push`（只提示不阻断）+ 一个 `--remote` 模式查上游有没有新提交
+| 情况 | 做法 |
+|---|---|
+| 只在一个项目用一次、不打算跟上游 | 组件目录放一份 `README.md` 记来源仓库 + 版本 + 是否本地改过就够了，**不需要脚本** |
+| 同一组件在 2+ 项目复用、会跟着上游升级 | 才值得上 `vendored.json` + 检查脚本 |
 
-参考实现：`https://github.com/deserteagle369/mnp-asa-ladder/blob/main/scripts/check-vendored.js`
+需要工具时，直接用本 skill `assets/` 里的（别去别的仓库抄）：
+
+```bash
+cp <skill>/assets/check-vendored.js     你的项目/scripts/
+cp <skill>/assets/vendored.json.example 你的项目/scripts/vendored.json
+# 改 vendored.json 里的 dir / repo / commit / 四个文件哈希
+
+node scripts/check-vendored.js            # 本地比对，仅提示不阻断
+node scripts/check-vendored.js --remote    # 顺带查上游有没有新提交
+node scripts/check-vendored.js --update    # 刻意的本地定制后重算哈希
+node scripts/check-vendored.js --strict    # 接 CI 时用，有差异退出码 1
+```
+
+⚠️ **不要把它当每个项目的标配**：在没放脚本的项目里说「同步后跑 `npm run check:vendored`」是错的——那条命令在那不存在。先看 `项目/scripts/check-vendored.js` 在不在。
 
 关键点：**哈希必须按 LF 归一化后再算**，否则 Windows 上 `core.autocrlf=true` 会把每个文件算成"改过"。
 

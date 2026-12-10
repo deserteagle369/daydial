@@ -1,0 +1,20 @@
+{
+  "$comment": "第三方 vendored 组件的来源与哈希固化。哈希=文件内容按 LF 归一化后的 sha256，与 git 换行风格无关。",
+  "components": {
+    "datetime-sheet": {
+      "dir": "miniprogram/components/datetime-sheet",
+      "repo": "deserteagle369/daydial",
+      "commit": "120d486",
+      "note": "上游原名 mp-datetime-sheet，2026-11 更名为 daydial（中文名「选时盘」）；v1.0.1 起底部为「✕ / ✓」双按钮（符号跨语言）。旧 GitHub 链接 301，旧 npm 包已 deprecated",
+      "ignore": [
+        "README.md"
+      ],
+      "files": {
+        "index.js": "29a0cae0bcc7fe88ff872699baea1ed4534589991877e15a6e1a76a0c0eb9c3c",
+        "index.json": "1abd7a519afa4585ed62780b4c4a044efb2930d21f1bfcd09d822b9b4868aef7",
+        "index.wxml": "9cdbc49bf715405ba96d02f1c13cb5cc50f21b89646fd5cac3dcdaa76fb309ff",
+        "index.wxss": "da03df367ff04c1f42f03b0003a3c9ca199e51ce956887fdde867e925fc3a85a"
+      }
+    }
+  }
+}

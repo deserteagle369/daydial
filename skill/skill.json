@@ -47,7 +47,9 @@
     "pitfalls": "references/pitfalls.md",
     "screenshots": "references/screenshots.md",
     "prompt": "PROMPT.md",
-    "demo": "assets/demo.wxml"
+    "demo": "assets/demo.wxml",
+    "checkVendored": "assets/check-vendored.js",
+    "vendoredTemplate": "assets/vendored.json.example"
   },
   "capabilities": [
     "单弹窗同时选日期与时间，一次确认",
