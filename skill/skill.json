@@ -45,6 +45,8 @@
   "resources": {
     "api": "references/api.md",
     "pitfalls": "references/pitfalls.md",
+    "screenshots": "references/screenshots.md",
+    "prompt": "PROMPT.md",
     "demo": "assets/demo.wxml"
   },
   "capabilities": [

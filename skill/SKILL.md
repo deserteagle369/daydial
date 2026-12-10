@@ -173,6 +173,8 @@ page {
 
 集成前先看 `references/pitfalls.md` —— npm 构建路径、vendored 副本漂移、`show` 不自动关这三处最容易踩。
 
+改了交互或样式后要重拍 `docs/screenshots/` 的 8 张图，流程见 `references/screenshots.md`（PrintWindow 后台截图 + 5 个已知坑）。
+
 ## 来源
 
 - 仓库：https://github.com/deserteagle369/daydial
