@@ -198,6 +198,18 @@ page {
 
 装好之后说「给小程序加个预约选时」，它会自动用这个组件，并按 pitfalls 里的清单避开坑（`show` 不自动关、npm 构建路径、拷源码漂移这些）。
 
+### 三种说法，按对方 AI 的能力选
+
+| 对方 AI | 说这句话 |
+|---|---|
+| 支持 Agent Skills（Claude Code、Cursor Nightly） | `安装 https://github.com/deserteagle369/daydial/tree/main/skill` |
+| 不支持（ChatGPT、通义、网页版） | 「先读 https://raw.githubusercontent.com/deserteagle369/daydial/main/skill/SKILL.md ，再按它把日期时间选择器接进来，不要自己写」 |
+| 已经装过本 skill 的 Hermes | 「日期时间选择用 daydial，别自己写」 |
+
+需要更强的约束（防 AI 自作聪明自己写一个日期选择器）时，用 [`skill/PROMPT.md`](./skill/PROMPT.md) 里的完整提示词模板——里面列了 7 条硬要求 + 8 项回归清单，复制整段即可。
+
+> 长期做法：把这段提示词写进目标项目的 `AGENTS.md` / `CLAUDE.md` / `.cursorrules`，AI 每次开工会自动读到，不用重复粘贴。
+
 ## 合作与定制
 
 如果你需要：
